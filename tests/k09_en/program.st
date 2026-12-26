@@ -1,0 +1,27 @@
+PROGRAM main
+  VAR
+    Fuellstand : INT;
+    Zu_hoch : BOOL;
+  END_VAR
+  VAR
+    Messen AT %IX0.0 : BOOL;
+  END_VAR
+  VAR
+    _TMP_GT1681137_ENO : BOOL;
+    _TMP_GT1681137_OUT : BOOL;
+  END_VAR
+
+  _TMP_GT1681137_OUT := GT(EN := Messen, IN1 := Fuellstand, IN2 := 90, ENO => _TMP_GT1681137_ENO);
+  IF _TMP_GT1681137_ENO THEN
+      Zu_hoch := _TMP_GT1681137_OUT;
+  END_IF;
+END_PROGRAM
+
+
+CONFIGURATION Config0
+
+  RESOURCE Res0 ON PLC
+    TASK task0(INTERVAL := T#20ms,PRIORITY := 1);
+    PROGRAM instance0 WITH task0 : main;
+  END_RESOURCE
+END_CONFIGURATION

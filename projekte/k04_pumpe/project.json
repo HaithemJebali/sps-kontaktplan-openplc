@@ -1,0 +1,44 @@
+{
+  "meta": {
+    "name": "k04_pumpe",
+    "type": "plc-project"
+  },
+  "data": {
+    "pous": [],
+    "dataTypes": [],
+    "libraries": [],
+    "configuration": {
+      "resource": {
+        "tasks": [
+          {
+            "name": "task0",
+            "triggering": "Cyclic",
+            "interval": "T#20ms",
+            "priority": 1
+          }
+        ],
+        "instances": [
+          {
+            "name": "instance0",
+            "program": "main",
+            "task": "task0"
+          }
+        ],
+        "globalVariables": [
+          {
+            "id": "db9f2e95-8730-4a4e-8692-3287564e92d5",
+            "name": "Pumpe_laeuft",
+            "class": "global",
+            "type": {
+              "definition": "base-type",
+              "value": "BOOL"
+            },
+            "location": "",
+            "documentation": "Für Visualisierung: Pumpe läuft",
+            "debug": false
+          }
+        ]
+      }
+    }
+  }
+}

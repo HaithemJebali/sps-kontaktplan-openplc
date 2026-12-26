@@ -1,0 +1,21 @@
+PROGRAM main
+  VAR
+    S2_Zu AT %IX0.1 : BOOL;
+    S1_Auf AT %IX0.0 : BOOL;
+    B2_Unten_frei AT %IX0.3 : BOOL;
+    B3_LS_frei AT %IX0.4 : BOOL;
+    K1_Auf AT %QX0.0 : BOOL;
+    K2_Zu AT %QX0.1 : BOOL;
+  END_VAR
+
+  K2_Zu := NOT(K1_Auf) AND NOT(B3_LS_frei) AND B2_Unten_frei AND NOT(S1_Auf) AND S2_Zu;
+END_PROGRAM
+
+
+CONFIGURATION Config0
+
+  RESOURCE Res0 ON PLC
+    TASK task0(INTERVAL := T#20ms,PRIORITY := 1);
+    PROGRAM instance0 WITH task0 : main;
+  END_RESOURCE
+END_CONFIGURATION

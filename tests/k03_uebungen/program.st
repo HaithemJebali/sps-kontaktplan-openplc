@@ -1,0 +1,21 @@
+PROGRAM main
+  VAR
+    S1 AT %IX0.0 : BOOL;
+    S2 AT %IX0.1 : BOOL;
+    S3 AT %IX0.2 : BOOL;
+    H1_Licht AT %QX0.0 : BOOL;
+    H2_Mehrheit AT %QX0.1 : BOOL;
+  END_VAR
+
+  H1_Licht := NOT(S2) AND S1 OR S2 AND NOT(S1);
+  H2_Mehrheit := S2 AND S1 OR S3 AND S1 OR S3 AND S2;
+END_PROGRAM
+
+
+CONFIGURATION Config0
+
+  RESOURCE Res0 ON PLC
+    TASK task0(INTERVAL := T#20ms,PRIORITY := 1);
+    PROGRAM instance0 WITH task0 : main;
+  END_RESOURCE
+END_CONFIGURATION

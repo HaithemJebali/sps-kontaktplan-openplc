@@ -1,0 +1,23 @@
+PROGRAM main
+  VAR
+    Impuls_steigend : BOOL;
+  END_VAR
+  VAR
+    S1 AT %IX0.0 : BOOL;
+  END_VAR
+  VAR
+    _TMP_R_TRIG9566219 : R_TRIG;
+  END_VAR
+
+  _TMP_R_TRIG9566219(CLK := S1);
+  Impuls_steigend := _TMP_R_TRIG9566219.Q;
+END_PROGRAM
+
+
+CONFIGURATION Config0
+
+  RESOURCE Res0 ON PLC
+    TASK task0(INTERVAL := T#20ms,PRIORITY := 1);
+    PROGRAM instance0 WITH task0 : main;
+  END_RESOURCE
+END_CONFIGURATION

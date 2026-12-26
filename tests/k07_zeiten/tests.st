@@ -1,0 +1,31 @@
+
+SETUP
+VAR
+  p : main;
+END_VAR
+END_SETUP
+
+TEST 'TON'
+  p.S1 := TRUE; p(); ASSERT_FALSE(p.Q_TON);
+  ADVANCE_TIME(2900000000); p(); ASSERT_FALSE(p.Q_TON);
+  ADVANCE_TIME(100000000); p(); ASSERT_TRUE(p.Q_TON); ASSERT_EQ(p.ET_Ein, T#3s);
+  p.S1 := FALSE; p(); ASSERT_FALSE(p.Q_TON);
+END_TEST
+TEST 'TON beginnt neu, wenn IN zu frueh abfaellt'
+  p.S1 := TRUE; p(); ADVANCE_TIME(2000000000); p();
+  p.S1 := FALSE; p(); p.S1 := TRUE; p();
+  ADVANCE_TIME(2000000000); p(); ASSERT_FALSE(p.Q_TON);
+  ADVANCE_TIME(1000000000); p(); ASSERT_TRUE(p.Q_TON);
+END_TEST
+TEST 'TOF'
+  p.S2 := TRUE; p(); ASSERT_TRUE(p.Q_TOF);
+  p.S2 := FALSE; p(); ASSERT_TRUE(p.Q_TOF);
+  ADVANCE_TIME(2900000000); p(); ASSERT_TRUE(p.Q_TOF);
+  ADVANCE_TIME(100000000); p(); ASSERT_FALSE(p.Q_TOF);
+END_TEST
+TEST 'TP laeuft durch und ist nicht nachtriggerbar'
+  p.S3 := TRUE; p(); ASSERT_TRUE(p.Q_TP);
+  p.S3 := FALSE; p(); ASSERT_TRUE(p.Q_TP);
+  ADVANCE_TIME(2000000000); p.S3 := TRUE; p(); p.S3 := FALSE; p();
+  ADVANCE_TIME(1000000000); p(); ASSERT_FALSE(p.Q_TP);
+END_TEST
